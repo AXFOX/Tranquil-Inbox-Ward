@@ -1,5 +1,9 @@
 # 永久停止更新，项目将使用Dart重构
-新的项目地址：https://github.com/AXFOX/tranquil_inbox_ward
+预计新的项目地址：https://github.com/AXFOX/tranquil_inbox_ward
+停止更新是出于多方面考虑的，由于本人感人的编程水平，本项目的可用性和稳定性一般。
+随着Pmail更新，当前已经可以通过SPF验证避免 伪造邮件 污染邮箱，实际上极大的减少了垃圾邮件的来源。
+因此本项目已经不再重要，后续随着我对Dart的学习，会通过Dart重构项目，并逐渐完善容器化部署的方案。未来也会提供标准API接入DeepSeek等模型的方案对常规意义上的广告邮件进行过滤。
+所以，下面这个简陋的Python项目将永久性的停止更新。
 # Tranquil-Inbox-Ward
 
 静域信驿（Tranquil Inbox Ward），专为 pmail 设计的AI垃圾邮件分类服务。
