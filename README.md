@@ -1,3 +1,5 @@
+# 永久停止更新，项目将使用Dart重构
+新的项目地址：https://github.com/AXFOX/tranquil_inbox_ward
 # Tranquil-Inbox-Ward
 
 静域信驿（Tranquil Inbox Ward），专为 pmail 设计的AI垃圾邮件分类服务。
