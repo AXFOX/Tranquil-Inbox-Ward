@@ -29,12 +29,13 @@ else
     pip install Flask
 fi
 
-# 检测 ollama 可用性（仅提醒，不安装）
-if command -v ollama >/dev/null 2>&1; then
-    OLLAMA_VER="$(ollama version 2>/dev/null || echo 'unknown')"
-    echo "检测到 ollama: $OLLAMA_VER"
+# 检测 DeepSeek API Key 配置（仅提醒，不联网校验）
+if [ -f ".env" ] && grep -q '^DEEPSEEK_API_KEY=..*' .env; then
+    echo "检测到 .env 中的 DEEPSEEK_API_KEY"
+elif [ -n "${DEEPSEEK_API_KEY:-}" ]; then
+    echo "检测到环境变量 DEEPSEEK_API_KEY"
 else
-    echo "未检测到 ollama 命令。请参阅 README 安装 Ollama 并 pull 模型。"
+    echo "未配置 DEEPSEEK_API_KEY：请写入项目根目录 .env，否则分类接口会返回 500。"
 fi
 
 echo
