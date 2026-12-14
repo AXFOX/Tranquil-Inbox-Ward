@@ -4,7 +4,7 @@
 
 - 当前运行形态：Python + FastAPI；HTTP 接口不变（`POST /v1/models/emotion_model:predict` → `{"predictions":[[normal, ad, scam]]}`）。
 - 推理后端：本地 Ollama / RWKV 已移除，改为 DeepSeek API（关闭思考，取首 token 的 `logprobs` 做 softmax）；`DEEPSEEK_API_KEY` 通过项目根目录 `.env`（已 gitignore）或环境变量提供。
-- 长期方向不变：Dart 重构与新仓库是另一条独立计划（https://github.com/AXFOX/tranquil_inbox_ward），不阻塞当前 Python 版的维护。
+- 仓库收敛（2026-12）：Dart 重构与独立仓库（https://github.com/AXFOX/tranquil_inbox_ward）因功能重复已放弃，不再维护；本项目只保留本仓库 `main`（Python + FastAPI）这一条线，后续修复与适配都在这里发布。
 - 背景：Pmail 的 SPF 验证已经大幅减少了伪造邮件来源，本项目主要处理常规广告 / 诈骗邮件的分类。
 
 # Tranquil-Inbox-Ward
@@ -15,6 +15,8 @@
 
 ## 仓库
 https://github.com/AXFOX/Tranquil-Inbox-Ward
+
+本仓库是唯一维护的仓库（`main` 分支）。原 Dart 重写仓库 [AXFOX/tranquil_inbox_ward](https://github.com/AXFOX/tranquil_inbox_ward) 已放弃，不再接收更新；`dev` 分支也已停止开发，仅保留旧 Python 代码快照（`.old/`）。
 
 ## 说明（部署与依赖须知）
 - 本项目通过 **DeepSeek API**（OpenAI 兼容的 `/chat/completions`）做分类推理：只生成 1 个 token，取该位置 `A/B/C` 的 `logprobs` 经 softmax 得到 `[正常, 广告, 诈骗]` 三类概率；`logprobs` 不完整时退回按字母硬分类。
