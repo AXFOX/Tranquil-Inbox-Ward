@@ -22,11 +22,12 @@ https://github.com/AXFOX/Tranquil-Inbox-Ward
 - 需要配置 `DEEPSEEK_API_KEY`：推荐写进项目根目录的 `.env`（已被 `.gitignore` 忽略，`chmod 600` 权限），或通过环境变量提供。
 - **不再需要本地 Ollama 服务和模型文件**；`ollama_client.py` 已移除，客户端在 `deepseek_client.py`，分类逻辑在 `classifier.py`，HTTP 接口与返回格式保持不变。
 ## 环境变量（可选）
+也可以直接 `cp .env.example .env` 后填入 `DEEPSEEK_API_KEY`（`.env` 已被 gitignore，不要提交）。
 ```bash
 export DEEPSEEK_API_KEY="sk-..."                                      # 必填，也可写进 .env
 export DEEPSEEK_MODEL="deepseek-flash"                               # 可选
 export DEEPSEEK_API_URL="https://api.deepseek.com/chat/completions"  # 可选
-export SERVER_HOST="0.0.0.0"
+export SERVER_HOST="0.0.0.0"                                         # 只经本机/隧道访问建议 127.0.0.1
 export SERVER_PORT="8501"
 ```
 
