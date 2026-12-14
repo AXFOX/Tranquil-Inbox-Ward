@@ -1,9 +1,12 @@
-# 永久停止更新，项目将使用Dart重构
-预计新的项目地址：https://github.com/AXFOX/tranquil_inbox_ward
-停止更新是出于多方面考虑的，由于本人感人的编程水平，本项目的可用性和稳定性一般。
-随着Pmail更新，当前已经可以通过SPF验证避免 伪造邮件 污染邮箱，实际上极大的减少了垃圾邮件的来源。
-因此本项目已经不再重要，后续随着我对Dart的学习，会通过Dart重构项目，并逐渐完善容器化部署的方案。未来也会提供标准API接入DeepSeek等模型的方案对常规意义上的广告邮件进行过滤。
-所以，下面这个简陋的Python项目将永久性的停止更新。
+# 维护说明（2026-12 更新）
+
+本项目已恢复维护，之前的「永久停止更新」声明作废：它仍是我 NAS 上实际运行的垃圾邮件分类服务，后续修复与适配会继续在 `main` 分支发布。
+
+- 当前运行形态：Python + FastAPI；HTTP 接口不变（`POST /v1/models/emotion_model:predict` → `{"predictions":[[normal, ad, scam]]}`）。
+- 推理后端：本地 Ollama / RWKV 已移除，改为 DeepSeek API（关闭思考，取首 token 的 `logprobs` 做 softmax）；`DEEPSEEK_API_KEY` 通过项目根目录 `.env`（已 gitignore）或环境变量提供。
+- 长期方向不变：Dart 重构与新仓库是另一条独立计划（https://github.com/AXFOX/tranquil_inbox_ward），不阻塞当前 Python 版的维护。
+- 背景：Pmail 的 SPF 验证已经大幅减少了伪造邮件来源，本项目主要处理常规广告 / 诈骗邮件的分类。
+
 # Tranquil-Inbox-Ward
 
 静域信驿（Tranquil Inbox Ward），专为 pmail 设计的AI垃圾邮件分类服务。
