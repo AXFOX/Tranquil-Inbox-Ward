@@ -1,15 +1,17 @@
 # spam_check.py
 
+from classifier import classify_from_response
 from config import MAX_TEXT_LEN
+from deepseek_client import deepseek_generate_logprobs
 from prompt import SPAM_CLASSIFY_PROMPT
-from ollama_client import ollama_generate_logprobs
-from classifier import classify_from_ollama
+
 
 def _truncate_text(text: str) -> str:
     """超过 MAX_TEXT_LEN 截断"""
     if len(text) <= MAX_TEXT_LEN:
         return text
     return text[:MAX_TEXT_LEN]
+
 
 def check_spam(text: str) -> dict:
     """
@@ -23,12 +25,12 @@ def check_spam(text: str) -> dict:
     """
     text = text.strip()
     text = _truncate_text(text)
-    
+
     prompt = SPAM_CLASSIFY_PROMPT.format(email=text)
-    ollama_resp = ollama_generate_logprobs(prompt)
-    
-    probs = classify_from_ollama(ollama_resp)
-    
+    deepseek_resp = deepseek_generate_logprobs(prompt)
+
+    probs = classify_from_response(deepseek_resp)
+
     return {
         "predictions": [probs]  # [normal, ad, scam]
     }

@@ -26,7 +26,7 @@ class TFServingRequest(BaseModel):
 # ===== FastAPI 初始化 =====
 app = FastAPI(
     title="Tranquil Inbox Ward",
-    description="Spam classification service based on Ollama logprobs",
+    description="Spam classification service based on DeepSeek logprobs",
     version="0.0.2",
 )
 

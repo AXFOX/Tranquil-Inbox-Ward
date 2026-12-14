@@ -8,32 +8,15 @@
 https://github.com/AXFOX/Tranquil-Inbox-Ward
 
 ## 说明（部署与依赖须知）
-- 本项目使用本地 Ollama 模型服务进行 LLM 推理，默认模型：mollysama/rwkv-7-g1d:1.5b-nothink 
-- 对于部署在Nas/HomeServer等具备核显且支持Vulkan的环境，推荐开启Ollama的Vulkan推理以获得预期的最佳体验。
-- 如有足够的内存尽可能通过如下方案保持模型驻留内存，减少不必要的读取操作缓解非MLC SSD磨损。
-### 安装Ollama 后
-```bash
-sudo systemctl edit ollama.service 
-
-Environment="OLLAMA_VULKAN=1"       #开启Vulkan推理
-Environment="OLLAMA_KEEP_ALIVE=-1"  # 驻留内存
-```
-## Ollama（本地模型服务）
-- 请先参考 Ollama 官方文档安装 Ollama 并运行服务。
-- 下载/拉取模型（示例）：
-```bash
-ollama pull mollysama/rwkv-7-g1d:1.5b-nothink
-```
-- 启动 Ollama 服务（示例）：
-```bash
-ollama serve
-```
-- 默认应用连接地址（可通过~~.env或~~环境变量覆盖）：`http://127.0.0.1:11434/api/generate`
-- 项目的正式版将永久弃用项目路径下的.env文件改用config.py以降低复杂度提升可靠性。
+- 本项目通过 **DeepSeek API**（OpenAI 兼容的 `/chat/completions`）做分类推理：只生成 1 个 token，取该位置 `A/B/C` 的 `logprobs` 经 softmax 得到 `[正常, 广告, 诈骗]` 三类概率；`logprobs` 不完整时退回按字母硬分类。
+- 默认模型：`deepseek-flash`（可用 `DEEPSEEK_MODEL` 覆盖，例如 `deepseek-v4-pro`）。
+- 需要配置 `DEEPSEEK_API_KEY`：推荐写进项目根目录的 `.env`（已被 `.gitignore` 忽略，`chmod 600` 权限），或通过环境变量提供。
+- **不再需要本地 Ollama 服务和模型文件**；`ollama_client.py` 已移除，客户端在 `deepseek_client.py`，分类逻辑在 `classifier.py`，HTTP 接口与返回格式保持不变。
 ## 环境变量（可选）
 ```bash
-export OLLAMA_MODEL="mollysama/rwkv-7-g1d:1.5b-nothink"
-export OLLAMA_API_URL="http://127.0.0.1:11434/api/generate"
+export DEEPSEEK_API_KEY="sk-..."                                      # 必填，也可写进 .env
+export DEEPSEEK_MODEL="deepseek-flash"                               # 可选
+export DEEPSEEK_API_URL="https://api.deepseek.com/chat/completions"  # 可选
 export SERVER_HOST="0.0.0.0"
 export SERVER_PORT="8501"
 ```
@@ -49,8 +32,8 @@ python app.py
 ### 1. 准备工作
 确保已安装：
 - Python 3.8+
-- Ollama（用于RWKV模型推理）
-- 已拉取模型：`mollysama/rwkv-7-g1d:1.5b-nothink `
+- 一个可用的 DeepSeek API Key（写入项目根目录 `.env` 的 `DEEPSEEK_API_KEY=...`）
+- 无需安装 Ollama / 拉取本地模型
 ### 2. 克隆仓库
 ```bash
 git clone https://github.com/AXFOX/Tranquil-Inbox-Ward.git
@@ -93,7 +76,7 @@ sudo journalctl -u tranquil-inbox-ward -f
 ### 6. 注意事项
 1. 部署脚本会在当前目录创建Python虚拟环境
 2. 服务使用当前用户运行，无需创建专用系统用户
-3. 确保Ollama服务已启动：`systemctl status ollama`
+3. 确保项目根目录的 `.env` 里有有效的 `DEEPSEEK_API_KEY`（或服务环境变量里提供），否则分类接口会返回 500
 4. 如需修改服务配置，编辑服务文件后运行：`sudo systemctl daemon-reload && sudo systemctl restart tranquil-inbox-ward`
 
 ## API 测试
@@ -128,6 +111,6 @@ API URL: http://localhost:8501/v1/models/emotion_model:predict
 - 如需额外的容器化部署示例，可在仓库中补充 `Dockerfile`
 - =-= So，欢迎PR
 ## 致谢
-感谢 MollySophia 姐姐提供的RWKV小参数模型和Ollama下的RWKV推理实现，该系列模型实测在不经过针对性预训练的情况下通过简单的prompt也能达到良好的分类效果（甚至不用开思考）。
-感谢DeepSeek作为必要的信息检索帮助我选择合适的实现方案。
-感谢Pmail和伟大的开源与自由软件社区开发者们！
+感谢 MollySophia 姐姐提供的 RWKV 小参数模型和 Ollama 下的 RWKV 推理实现（早期版本使用；现已切换为 DeepSeek API 推理）。
+感谢 DeepSeek 提供 API 与必要的信息检索，帮助选择合适的实现方案。
+感谢 Pmail 和伟大的开源与自由软件社区开发者们！

@@ -3,9 +3,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# ===== Ollama =====
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mollysama/rwkv-7-g1d:1.5b-nothink")
-OLLAMA_API_URL = os.getenv("OLLAMA_API_URL", "http://127.0.0.1:11434/api/generate")
+# ===== DeepSeek (OpenAI-compatible Chat Completions) =====
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
+DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
+DEEPSEEK_API_URL = os.getenv(
+    "DEEPSEEK_API_URL", "https://api.deepseek.com/chat/completions"
+)
 
 # ===== Server =====
 SERVER_HOST = os.getenv("SERVER_HOST", "127.0.0.1")

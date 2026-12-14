@@ -53,13 +53,10 @@ echo "5. 生成systemd服务文件..."
 sed "s|{INSTALL_DIR}|$INSTALL_DIR|g; s|{VENV_NAME}|$VENV_NAME|g" "$INSTALL_DIR/tranquil-inbox-ward.service.template" > "$SERVICE_FILE"
 chmod 644 "$SERVICE_FILE"
 
-echo "6. 检查Ollama服务..."
-if ! systemctl is-active --quiet ollama 2>/dev/null; then
-    echo "  警告: Ollama服务未运行。请确保已安装并启动Ollama:"
-    echo "  - 安装: curl -fsSL https://ollama.ai/install.sh | sh"
-    echo "  - 启动: systemctl start ollama"
-    echo "  - 启用: systemctl enable ollama"
-    echo "  - 拉取模型: ollama pull phi3:mini"
+echo "6. 检查 DeepSeek 配置..."
+if [ ! -f "$INSTALL_DIR/.env" ] || ! grep -q '^DEEPSEEK_API_KEY=..*' "$INSTALL_DIR/.env"; then
+    echo "  警告: 未在 $INSTALL_DIR/.env 找到 DEEPSEEK_API_KEY，分类接口会返回 500。"
+    echo "  请写入: echo 'DEEPSEEK_API_KEY=sk-...' > $INSTALL_DIR/.env && chmod 600 $INSTALL_DIR/.env"
 fi
 
 echo "7. 重新加载systemd配置..."
@@ -90,7 +87,6 @@ echo "虚拟环境: $INSTALL_DIR/$VENV_NAME"
 echo "日志目录: $LOG_DIR"
 echo ""
 echo "请确保:"
-echo "1. Ollama服务正在运行 (systemctl status ollama)"
-echo "2. 模型已下载 (ollama pull phi3:mini)"
-echo "3. 检查应用日志: journalctl -u $APP_NAME -f"
+echo "1. 项目根目录 .env 里有有效的 DEEPSEEK_API_KEY"
+echo "2. 检查应用日志: journalctl -u $APP_NAME -f"
 echo "========================================"
